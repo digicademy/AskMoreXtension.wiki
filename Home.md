@@ -84,4 +84,4 @@ _org.adwmainz.da.extensions.askmore.operations.SurroundWithAnnotatedFragmentOper
 
 Extends the built-in **SurroundWithFragmentOperation** by adding the possibility to use AskMoreAnnotations within the argument `fragment`.
 
-This operation also allows the usage of the annotation <code>\$\$DESTINATION\$\$</code> to specify the exact destination of the original fragment that is to be surrounded if the default position (first leaf) is not desired. You could for example create an action to wrap some text in a p element and add an h1 with the argument **fragment** set to `<h1>Title</h1><p>$$DESTINATION$$<p/>`.
+This operation also allows the usage of the annotation <code>\$\$DESTINATION\$\$</code> to specify the exact destination of the original fragment that is to be surrounded if the default position (first leaf) is not desired. You could for example create an action to wrap some text in a p element and add an h1 with the argument `fragment` set to `<h1>Title</h1><p>$$DESTINATION$$<p/>`.
