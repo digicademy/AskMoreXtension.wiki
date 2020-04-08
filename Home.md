@@ -20,12 +20,12 @@ This software package consists of the following eight operations. Please find no
 ### AnnotatedXQueryOperation
 _org.adwmainz.da.extensions.askmore.operations.AnnotatedXQueryOperation_
 
-Extends the built-in **XQueryOperation** by adding the possibility to use AskMoreAnnotations within the argument **script**.
+Extends the built-in **XQueryOperation** by adding the possibility to use AskMoreAnnotations within the argument `script`.
 
 ### AnnotatedXSLTOperation
 _org.adwmainz.da.extensions.askmore.operations.AnnotatedXSLTOperation_
 
-Extends the built-in **XSLTOperation** by adding the possibility to use AskMoreAnnotations within the argument **script**.
+Extends the built-in **XSLTOperation** by adding the possibility to use AskMoreAnnotations within the argument `script`.
 
 ### ChooseActionOperation
 _org.adwmainz.da.extensions.askmore.operations.ChooseActionOperation_
@@ -61,8 +61,8 @@ This custom operation is similar to the function of the built-in XPath Toolbar a
 
 | Argument         | Description             |
 |:-----------------|:------------------------|
-| elementLocation  | An XPath used to identify the elements to be displayed in the Results View (defaults to _XPath results_) |
-| resultsTabName   | The name of the tab in the Results View that should be used |
+| elementLocation  | An XPath used to identify the elements to be displayed in the Results View |
+| resultsTabName   | The name of the tab in the Results View that should be used (defaults to _XPath results_) |
 | message          | The message that should be displayed in the Results View next to each identified element (defaults to _Element found_) |
 | noResultMessage  | The message that should be displayed if no elements are identified by the argument **elementLocation** (defaults to _The action returned no results_) |
 | severity         | The severity of the message to be displayed in the Results View |
@@ -70,18 +70,18 @@ This custom operation is similar to the function of the built-in XPath Toolbar a
 ### InsertAnnotatedFragmentToSelectionOperation
 _org.adwmainz.da.extensions.askmore.operations.InsertAnnotatedFragmentToSelectionOperation_
 
-This custom operations extends the built-in **InsertFragmentOperation** by adding the possibility to use AskMoreAnnotations within the argument **fragment** and by applying its functuality to multiple elements selected in the Author Mode.
+This custom operations extends the built-in **InsertFragmentOperation** by adding the possibility to use AskMoreAnnotations within the argument `fragment` and by applying its functuality to multiple elements selected in the Author Mode.
 
 The additional XPath based argument **insertLocationRestriction** must be used to define to which specific elements a fragment should be added (e.g. the value <code>//p</code> inserts fragments to all selected p elements).
 
 ### InsertOrReplaceAnnotatedFragmentOperation
 _org.adwmainz.da.extensions.askmore.operations.InsertOrReplaceAnnotatedFragmentOperation_
 
-Extends the built-in **InsertOrReplaceFragmentOperation** by adding the possibility to use AskMoreAnnotations within the argument **fragment**.
+Extends the built-in **InsertOrReplaceFragmentOperation** by adding the possibility to use AskMoreAnnotations within the argument `fragment`.
 
 ### SurroundWithAnnotatedFragmentOperation
 _org.adwmainz.da.extensions.askmore.operations.SurroundWithAnnotatedFragmentOperation_
 
-Extends the built-in **SurroundWithFragmentOperation** by adding the possibility to use AskMoreAnnotations within the argument **fragment**.
+Extends the built-in **SurroundWithFragmentOperation** by adding the possibility to use AskMoreAnnotations within the argument `fragment`.
 
-This operation also allows the usage of the annotation <code>\$\$DESTINATION\$\$</code> to specify the exact destination of the original fragment that is to be surrounded if the default position (first leaf) is not desired. You could for example create an action to wrap some text in a p element and add an h1 with the argument **fragment** set to <code>\<h1>Title\</h1>\<p>\$\$DESTINATION\$\$\<p/></code>.
+This operation also allows the usage of the annotation <code>\$\$DESTINATION\$\$</code> to specify the exact destination of the original fragment that is to be surrounded if the default position (first leaf) is not desired. You could for example create an action to wrap some text in a p element and add an h1 with the argument **fragment** set to `<h1>Title</h1><p>$$DESTINATION$$<p/>`.
