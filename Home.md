@@ -27,8 +27,8 @@ _org.adwmainz.da.extensions.askmore.operations.AnnotatedXSLTOperation_
 
 Extends the built-in **XSLTOperation** by adding the possibility to use AskMoreAnnotations within the argument `script`.
 
-### AnnotatedCommandLineOperation (since **1.1.0**)
-_org.adwmainz.da.extensions.askmore.operations.AnnotatedCommandLineOperation_
+### AnnotatedCommandLineOperation
+_org.adwmainz.da.extensions.askmore.operations.AnnotatedCommandLineOperation_ (since **1.1.0**)
 
 Extends the built-in **ExecuteCommandLineOperation** by adding the possibility to use AskMoreAnnotations within the argument `cmdLine`.
 
