@@ -76,6 +76,7 @@ This custom operation is similar to the function of the built-in XPath Toolbar a
 _org.adwmainz.da.extensions.askmore.operations.InsertAnnotatedFragmentToSelectionOperation_
 
 This custom operations extends the built-in **InsertFragmentOperation** by adding the possibility to use AskMoreAnnotations within the argument `fragment` and by applying its functuality to multiple elements selected in the Author Mode.
+**Please note** that the respective elements have to be selected (e.g. via the Outline View) since simple text selections made in the author mode are (not yet) supported.
 
 The additional XPath based argument **insertLocationRestriction** must be used to define to which specific elements a fragment should be added (e.g. the value <code>//p</code> inserts fragments to all selected p elements).
 
