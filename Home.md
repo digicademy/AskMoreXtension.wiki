@@ -17,6 +17,11 @@ Please note that the dialog title and messages generated from restriction flags 
 ## AuthorOperations
 This software package consists of the following eight operations. Please find notes on how to create your own custom action from one of these Java operations in the [official documentation of the Actions Subtab](https://www.oxygenxml.com/doc/versions/19.1/ug-editor/topics/the-actions-sub-tab.html).
 
+### AnnotatedCommandLineOperation
+_org.adwmainz.da.extensions.askmore.operations.AnnotatedCommandLineOperation_ (added in **1.1.0**)
+
+Extends the built-in **ExecuteCommandLineOperation** by adding the possibility to use AskMoreAnnotations within the argument `cmdLine`.
+
 ### AnnotatedXQueryOperation
 _org.adwmainz.da.extensions.askmore.operations.AnnotatedXQueryOperation_
 
@@ -26,11 +31,6 @@ Extends the built-in **XQueryOperation** by adding the possibility to use AskMor
 _org.adwmainz.da.extensions.askmore.operations.AnnotatedXSLTOperation_
 
 Extends the built-in **XSLTOperation** by adding the possibility to use AskMoreAnnotations within the argument `script`.
-
-### AnnotatedCommandLineOperation
-_org.adwmainz.da.extensions.askmore.operations.AnnotatedCommandLineOperation_ (since **1.1.0**)
-
-Extends the built-in **ExecuteCommandLineOperation** by adding the possibility to use AskMoreAnnotations within the argument `cmdLine`.
 
 ### ChooseActionOperation
 _org.adwmainz.da.extensions.askmore.operations.ChooseActionOperation_
@@ -72,18 +72,30 @@ This custom operation is similar to the function of the built-in XPath Toolbar a
 | noResultMessage  | The message that should be displayed if no elements are identified by the argument **elementLocation** (defaults to _The action returned no results_) |
 | severity         | The severity of the message to be displayed in the Results View |
 
+### DisplayMessageOperation
+_org.adwmainz.da.extensions.askmore.operations.DisplayMessageOperation_ (added in **1.2.0**)
+
+This custom operation displays a simple dialog that may be used as a reminder (especially if combined with a plugin similar to [ExecuteAuthorActionsOnSaveHook](https://github.com/oxygenxml/ExecuteAuthorActionsOnSaveHook)). It has the following arguments:
+
+| Argument         | Description             |
+|:-----------------|:------------------------|
+| dialogTitle   | The title of the dialog that will be generated |
+| message          | The message that should be displayed in the dialog that will be generated |
+| severity         | The severity of the message |
+
 ### InsertAnnotatedFragmentToSelectionOperation
 _org.adwmainz.da.extensions.askmore.operations.InsertAnnotatedFragmentToSelectionOperation_
 
 This custom operations extends the built-in **InsertFragmentOperation** by adding the possibility to use AskMoreAnnotations within the argument `fragment` and by applying its functuality to multiple elements selected in the Author Mode.
-**Please note** that the respective elements have to be selected (e.g. via the Outline View) since simple text selections made in the author mode are (not yet) supported.
 
 The additional XPath based argument **insertLocationRestriction** must be used to define to which specific elements a fragment should be added (e.g. the value <code>//p</code> inserts fragments to all selected p elements).
 
 ### InsertOrReplaceAnnotatedFragmentOperation
 _org.adwmainz.da.extensions.askmore.operations.InsertOrReplaceAnnotatedFragmentOperation_
 
-Extends the built-in **InsertOrReplaceFragmentOperation** by adding the possibility to use AskMoreAnnotations within the argument `fragment`.
+Extends the built-in **InsertOrReplaceFragmentOperation** by adding the possibility to use AskMoreAnnotations within the argument `fragment`. 
+
+On top of that, the argument `removeSelection` **added in version 1.2.0** offers a way to suppress the automatic deletion of all text selections that is inherited from the built-in super class.  
 
 ### SurroundWithAnnotatedFragmentOperation
 _org.adwmainz.da.extensions.askmore.operations.SurroundWithAnnotatedFragmentOperation_
