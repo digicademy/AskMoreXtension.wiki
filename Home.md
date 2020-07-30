@@ -26,11 +26,20 @@ Extends the built-in **ExecuteCommandLineOperation** by adding the possibility t
 _org.adwmainz.da.extensions.askmore.operations.AnnotatedXQueryOperation_
 
 Extends the built-in **XQueryOperation** by adding the possibility to use AskMoreAnnotations within the argument `script`.
+Version **1.3.0** added the possibility to use them within the argument `externalParams` in the following way:
+1. Set `externalParams` to `value=$$"Select a value:":("A", "B", "C")$$`
+2. Add `declare variable $value external;` to the external XQuery script to use the selected value as an external param
+
+### AnnotatedXQueryUpdateOperation (added in **1.3.0**)
+_org.adwmainz.da.extensions.askmore.operations.AnnotatedXQueryUpdateOperation_
+
+Extends the built-in **XQueryUpdateOperation** by adding the possibility to use AskMoreAnnotations within the arguments `script` and `externalParams`.
 
 ### AnnotatedXSLTOperation
 _org.adwmainz.da.extensions.askmore.operations.AnnotatedXSLTOperation_
 
 Extends the built-in **XSLTOperation** by adding the possibility to use AskMoreAnnotations within the argument `script`.
+Version **1.3.0** added the possibility to to use them within the argument `externalParams`, too.
 
 ### ChooseActionOperation
 _org.adwmainz.da.extensions.askmore.operations.ChooseActionOperation_
@@ -71,6 +80,9 @@ This custom operation is similar to the function of the built-in XPath Toolbar a
 | message          | The message that should be displayed in the Results View next to each identified element (defaults to _Element found_) |
 | noResultMessage  | The message that should be displayed if no elements are identified by the argument **elementLocation** (defaults to _The action returned no results_) |
 | severity         | The severity of the message to be displayed in the Results View |
+
+Version **1.3.0** added the possibility to use AskMoreAnnotations within the param `elementLocation`.
+This version also introduced XPathAnnotations like `$$XPATH( data(@id) )$$` to the param `message` in order to create custom messages for each result.
 
 ### DisplayMessageOperation
 _org.adwmainz.da.extensions.askmore.operations.DisplayMessageOperation_ (added in **1.2.0**)
