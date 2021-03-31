@@ -1,18 +1,33 @@
 # Documentation
 
-## AskMoreAnnotation
+## AskMoreAnnotations
 Most of the Java operations included in this package allow the dynamic configuration of one argument by using so called AskMoreAnnotations that create a user input dialog similar to the [built-in \${ask} editor variable](https://www.oxygenxml.com/doc/versions/19.1/ug-editor/topics/editor-variables.html). However, AskMoreAnnotations are more flexible since they allow the creation of a **single** dialog per argument instead of one per \${ask} as well as the addition of restriction flags to prevend users from inputting invalid values:
 
 ![Dialog generated from AskMoreAnnotations](https://raw.githubusercontent.com/digicademy/AskMoreXtension/master/screenshots/Screenshot_DynamicTextInputDialog.png)
 
 This dialog is generated from the following AskMoreAnnotations:
-<pre><code>$$"Add a value to the list [0, 1]":()!POS_INT$$</code>
-$$"What's the value after that?":("3", "4")!DEFAULT("4")$$
+<pre><code>$$"Add a value to the list [0, 1]":()!POS_INT$$
+$$"What's the value after that?":("2+1"|"3", "2*2"|"4")!DEFAULT("2*2")$$
 $$"... and the one after that?":("4", "8")!EDITABLE!POS_INT$$</code></pre>
 
-A full documentation of the AskMoreAnnotation syntax is added to the description of each argument supporting the use of AskMoreAnnotations.
+These examples show that all AskMoreAnnotations are wrapped in double dollar signs and consist of a label wrapped in quotation marks and a list of options a user can select (as well as optional flags preceded by an exclamation mark) resulting in the following default annotation:
+<pre><code>$$"label":("option1", "option2", "option3")$$</code></pre>
+As you can see above, an empty list of options results in a regular input field while the addition of the flag `!EDITABLE` adds a `+`-Button for adding a new option to the list.
 
-Please note that the dialog title and messages generated from restriction flags are also localized for German.
+The second example shows that you may also differentiate between the form of the option rendered in the dialog (i.e. "4") and the one to be used in the argument if chosen (i.e. "2*2") by using a pipe `"realOption"|"renderedOption"`. In addition to that the example uses the flag `!DEFAULT("defaultOption")` to preselect an option that is not the first in the list. (Please note that the parameter `defaultOption` of this flag should be equal to the real option in case you add a rendered option.) Anyhow, these additions are really optional unlike their counterparts in the default \$ask syntax !
+
+Another key difference to the default \$ask is the fact that there are currently 4 restriction flags that generate error messages if an user tries to enter something that does not match the restriction. These flags are:
+- `!NO_XML` disallows the chars `& < > ' "`
+- `!NO_SPACE` disallows whitespace
+- `!POS_INT` allows only positive integers
+- `!REGEX("som. regex pat{2}ern")` allows only input matching the given regex pattern
+
+Finally, you may also use default [Editor Variables provided by oXygen](https://www.oxygenxml.com/doc/versions/20.0/ug-editor/topics/editor-variables.html) to build (part of) an AskMoreAnnotation dynamically since they are always evaluated first - e.g. by evaluating an XPath:
+```
+$$"Select an item":("${xpath_eval( string-join(distinct-values(//item), '","') )}")$$
+```
+
+Please note that a similar documentation of the AskMoreAnnotation syntax is also added to the description of each argument supporting the use of AskMoreAnnotations and that the dialog title and messages generated from restriction flags are also localized for German.
 
 ## AuthorOperations
 This software package consists of the following eight operations. Please find notes on how to create your own custom action from one of these Java operations in the [official documentation of the Actions Subtab](https://www.oxygenxml.com/doc/versions/19.1/ug-editor/topics/the-actions-sub-tab.html).
