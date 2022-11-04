@@ -110,6 +110,16 @@ This custom operation displays a simple dialog that may be used as a reminder (e
 | message          | The message that should be displayed in the dialog that will be generated |
 | severity         | The severity of the message |
 
+
+### FullySelectElementsOperation
+_org.adwmainz.da.extensions.askmore.operations.FullySelectElementsOperation_ (added in **1.4.0**)
+
+This custom operation fully selects all elements with parts that are currently only partly selected by the user. It has the following arguments:
+
+| Argument         | Description             |
+|:-----------------|:------------------------|
+| locationRestriction   | An XPath used to identify the elements wrapping the partly selected text nodes that should be selected as a whole. |
+
 ### InsertAnnotatedFragmentToSelectionOperation
 _org.adwmainz.da.extensions.askmore.operations.InsertAnnotatedFragmentToSelectionOperation_
 
