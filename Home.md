@@ -22,6 +22,8 @@ Another key difference to the default \$ask is the fact that there are currently
 - `!POS_INT` allows only positive integers
 - `!REGEX("som. regex pat{2}ern")` allows only input matching the given regex pattern
 
+Additionally, Version 1.5.0 introduced the flag `!URL_ENCODE` which encodes a given input as used in URLs.
+
 Finally, you may also use default [Editor Variables provided by oXygen](https://www.oxygenxml.com/doc/versions/20.0/ug-editor/topics/editor-variables.html) to build (part of) an AskMoreAnnotation dynamically since they are always evaluated first - e.g. by evaluating an XPath:
 ```
 $$"Select an item":("${xpath_eval( string-join(distinct-values(//item), '","') )}")$$
