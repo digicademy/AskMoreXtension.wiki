@@ -8,11 +8,15 @@ Most of the Java operations included in this package allow the dynamic configura
 This dialog is generated from the following AskMoreAnnotations:
 <pre><code>$$"Add a value to the list [0, 1]":()!POS_INT$$
 $$"What's the value after that?":("2+1"|"3", "2*2"|"4")!DEFAULT("2*2")$$
-$$"... and the one after that?":("4", "8")!EDITABLE!POS_INT$$</code></pre>
+$$"... and the one after that?":("4", "8")!EDITABLE!POS_INT$$
+$$"... and some more":("5", "6", "16", "32", "etc.")!MULTISELECT!SEP(", ")$$</code></pre>
+
+(Please note that the !MULTISELECT and !SEP flags were introduced in version 1.6.0 and will therefore not work in earlier releases!)
 
 These examples show that all AskMoreAnnotations are wrapped in double dollar signs and consist of a label wrapped in quotation marks and a list of options a user can select (as well as optional flags preceded by an exclamation mark) resulting in the following default annotation:
 <pre><code>$$"label":("option1", "option2", "option3")$$</code></pre>
 As you can see above, an empty list of options results in a regular input field while the addition of the flag `!EDITABLE` adds a `+`-Button for adding a new option to the list.
+In Addition, version 1.6.0 introduced the flag `!MULTISELECT` that results in a multiselection field where the parameter of the optional flag `!SEP` controls which characters should be used to join the list of selected options. (The default is a blank.)
 
 The second example shows that you may also differentiate between the form of the option rendered in the dialog (i.e. "4") and the one to be used in the argument if chosen (i.e. "2*2") by using a pipe `"realOption"|"renderedOption"`. In addition to that the example uses the flag `!DEFAULT("defaultOption")` to preselect an option that is not the first in the list. (Please note that the parameter `defaultOption` of this flag should be equal to the real option in case you add a rendered option.) Anyhow, these additions are really optional unlike their counterparts in the default \$ask syntax !
 
@@ -23,6 +27,7 @@ Another key difference to the default \$ask is the fact that there are currently
 - `!REGEX("som. regex pat{2}ern")` allows only input matching the given regex pattern
 
 Additionally, Version 1.5.0 introduced the flag `!URL_ENCODE` which encodes a given input as used in URLs.
+Version 1.6.0 introduced the flag `!XML_ESCAPE` which encodes `&` as `&amp;` and `<` as `&lt;` in a given input.
 
 Finally, you may also use default [Editor Variables provided by oXygen](https://www.oxygenxml.com/doc/versions/20.0/ug-editor/topics/editor-variables.html) to build (part of) an AskMoreAnnotation dynamically since they are always evaluated first - e.g. by evaluating an XPath:
 ```
